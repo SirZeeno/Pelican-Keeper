@@ -10,7 +10,7 @@ public static class SecretsValidator
                 "ClientToken is null or empty. Make sure to provide a valid Discord client token.");
         if (secrets.ClientToken.Length != 48)
             throw new ArgumentException("ClientToken is invalid. Make sure to provide a valid client token.");
-        if (!secrets.ClientToken.StartsWith("pacc_") || !secrets.ClientToken.StartsWith("plcn_"))
+        if (!secrets.ClientToken.StartsWith("pacc_") && !secrets.ClientToken.StartsWith("plcn_"))
             ConsoleExt.WriteLine(
                 "ClientToken is not in the proper pacc or plcn format. Make sure to provide a valid client token.",
                 ConsoleExt.CurrentStep.FileChecks, ConsoleExt.OutputType.Warning);

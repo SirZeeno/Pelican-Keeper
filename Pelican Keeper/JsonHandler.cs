@@ -246,7 +246,7 @@ public static class JsonHandler
         {
             var attributes = server.GetPropertySafe("attributes");
             
-            var id = attributes.GetPropertySafe("id").GetInt32();
+            var id = attributes.TryGetProperty("id", out var tempId) ? tempId.GetInt32() : attributes.GetPropertySafe("internal_id").GetInt32();
             var uuid = attributes.GetPropertySafe("uuid").GetString() ?? string.Empty;
             var name = attributes.GetPropertySafe("name").GetString() ?? string.Empty;
             var eggName = attributes.GetPropertySafe("relationships").GetPropertySafe("egg").GetPropertySafe("attributes").GetPropertySafe("name").GetString() ?? string.Empty;
